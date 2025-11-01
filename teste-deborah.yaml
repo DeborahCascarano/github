@@ -1,0 +1,21 @@
+name: Verificar palavra 'super' no README
+
+on:
+  pull_request:  # Executa quando um PR é criado ou atualizado
+
+jobs:
+  verificar-super:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Fazer checkout do código
+        uses: actions/checkout@v4
+
+      - name: Verificar se o README contém a palavra 'super'
+        run: |
+          if grep -q 'super' README.md; then
+            echo "✅ A palavra 'super' foi encontrada no README.md."
+          else
+            echo "❌ A palavra 'super' NÃO foi encontrada no README.md."
+            exit 1
+          fi
